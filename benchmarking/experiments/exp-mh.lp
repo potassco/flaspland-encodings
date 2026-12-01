@@ -1,3 +1,3 @@
-#include "../../encodings/pathfinding/path2drive/pathfinding-hypergraph.lp".
-#include "../../encodings/pathfinding/path2drive/drive-collisions.lp".
-#include "../../encodings/pathfinding/path2drive/drive-map.lp".
+#include "../../encodings/approaches/timesteps/path/hypergraph.lp".
+#include "../../encodings/approaches/timesteps/drive/collisions/full.lp".
+#include "../../encodings/approaches/timesteps/drive/map.lp".

@@ -5,14 +5,18 @@ Users can write ASP encodings in clingo that solve the Flatland problem and use 
 
 In this repository, we provide a collection of encodings that can be used to solve various degrees of the Flatland problem. The repository adheres to the following structure:
 * 📁 `benchmarking`
-* 📁 `encodings`
+* 📁 `encodings` (see `encodings/README.md` for details)
   * 📁 `aux` files that describe the physics of Flatland environments
-  * 📁 `base` files with baseline encodings derived from the R&S paper
-  * 📁 `extensions` modular extensions for encodings such as collisions and optimization
-  * 📁 `mapf` files with mapf encodings derived from the R&S paper
-  * 📁 `pathfinding` files that contain logic for finding paths within a given Flatland environment
   * 📁 `translations` files that convert a given Flatland environment into an alternative graph representation
-  * 📁 `wip` files that are currently a work-in-progress
+  * 📁 `extensions` optional optimization and heuristic modules
+  * 📁 `output` files that translate solutions into Flatland actions
+  * 📝 `constant.lp` the horizon `h` used by the `setting-*.lp` files
+  * 📝 `defaults.lp` default values for the switches used by the encodings
+  * 📁 `approaches` the encodings that actually solve the problem
+    * 📁 `timesteps` our approach, built from one file per step: `path`, then `drive` or `schedule`
+    * 📁 `timestep-free` the Routing and Scheduling paper's encodings, which use no time steps
+    * 📁 `baselines` baseline and MAPF encodings derived from the R&S paper
+  * 📁 `archive` earlier approaches that are kept for reference but no longer maintained
 * 📁 `envs`
   * 📁 `benchmarks` official benchmark environments from the Flatland challenge
 * 📝 `setting-*.lp` a clingo encoding that organizes various subprograms into a single file
@@ -32,17 +36,21 @@ The easiest way to run encodings is to create a `setting` file. Check out an exa
 
 % specific approach
 #include "encodings/translations/subnodes.lp".
-#include "encodings/pathfinding/path2drive/pathfinding-subnodes.lp".
-#include "encodings/pathfinding/path2drive/drive-map.lp".
-#include "encodings/pathfinding/path2drive/drive-collisions.lp".
+#include "encodings/approaches/timesteps/path/subnodes.lp".
+#include "encodings/approaches/timesteps/drive/map.lp".
+#include "encodings/approaches/timesteps/drive/collisions/full.lp".
+
+#show drive/3.
 ```
 
 In this file, a few components are included:
 * `aux.lp` to account for the physics of the environment
 * `subnodes.lp` to translate the standard environment into a graph structure
-* `pathfinding-subnodes.lp` to find paths for trains in the environment
-* `drive-map.lp` to add waits to the found paths
-* `drive-collisions.lp` to handle collision avoidance
+* `approaches/timesteps/path/subnodes.lp` to find paths for trains in the environment
+* `approaches/timesteps/drive/map.lp` to add waits to the found paths
+* `approaches/timesteps/drive/collisions/full.lp` to handle collision avoidance
+
+Encodings contain no `#show` statements. Decide what to display in the `setting` or experiment file itself.
 
 The files in this repository may be used so that more interesting questions can be addressed.
 In most cases, `aux.lp` should always be included, unless the physics of the environment are to be implemented differently.

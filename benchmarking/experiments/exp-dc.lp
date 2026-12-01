@@ -1,3 +1,4 @@
-#include "../../encodings/pathfinding/path2drive/pathfinding-subnodes.lp".
-#include "../../encodings/pathfinding/path2drive/pathfinding-dl.lp".
-#include "../../encodings/pathfinding/path2drive/dl-constraint.lp".
+#include "../../encodings/approaches/timesteps/path/subnodes.lp".
+#include "../../encodings/approaches/timesteps/schedule/resolve.lp".
+#include "../../encodings/approaches/timesteps/schedule/difcons.lp".
+#include "../../encodings/approaches/timesteps/schedule/horizon.lp".
