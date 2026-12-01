@@ -1,1 +1,4 @@
-#include "../../encodings/base/baseline.lp".
+#include "../../encodings/approaches/baselines/baseline.lp".
+
+#show.
+#show at/3.

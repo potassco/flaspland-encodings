@@ -1,7 +1,8 @@
 #include "../../encodings/aux/aux.lp".
 
-#include "../../encodings/pathfinding/path2drive/pathfinding-subnodes.lp".
-#include "../../encodings/pathfinding/path2drive/rs/resolve.lp".
-#include "../../encodings/pathfinding/path2drive/rs/difcons.lp".
+#include "../../encodings/approaches/timesteps/path/subnodes.lp".
+#include "../../encodings/approaches/timesteps/schedule/resolve.lp".
+#include "../../encodings/approaches/timesteps/schedule/difcons.lp".
+#include "../../encodings/approaches/timesteps/schedule/horizon.lp".
 
 #show path/3.
