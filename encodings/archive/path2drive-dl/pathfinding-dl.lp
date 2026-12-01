@@ -2,7 +2,7 @@
 { resolve((Z,T),(Z',T')) ;
   resolve((Z',T'),(Z,T)) } = 1 :- path(Z,C,T), path(Z',C,T'), Z < Z'.
 
-#const edge=0.
+#include "../../defaults.lp".
 
 % either #edge with clingo
 #edge ((Z,T-1),( Z, T)) : train(Z), T=1..h,       edge = 1.
