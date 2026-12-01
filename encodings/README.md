@@ -1,32 +1,42 @@
 # Encodings
 
 ## Directory preview
-Supporting files, used by the approaches but not solving anything on their own:
-- 📂 [`aux`](#aux): `aux.lp`, `directions.lp`, `grid-functions.lp`, `tracks.lp`
-- 📂 [`translations`](#translations): `subnodes.lp`, `edge-functions.lp`, `hypergraph.lp`
-- 📂 [`extensions`](#extensions)
-    - 📂 `optimization`: `soc.lp`, `delay-optimization.lp`
-    - 📂 `heuristics`: `path.lp`, `mapf.lp`
-- 📂 [`output`](#output): `drive-to-actions.lp`
-- 📝 [`constant.lp`, `defaults.lp`](#constants)
-
-The approaches, which do the actual solving:
-- 📂 `approaches`
-    - 📂 `timesteps`: our approach, built from one file per step
-        - 📂 [`path`](#path): `common.lp`, `subnodes.lp`, `edge-functions.lp`, `hypergraph.lp`
-        - 📂 [`drive`](#drive): `map.lp`, `delay-budget.lp`, 📂 `collisions` (`full.lp`, `compact.lp`, `more-compact.lp`)
-        - 📂 [`schedule`](#schedule): `resolve.lp`, `difcons.lp`, `acyclic.lp`, `horizon.lp`
-    - 📂 [`timestep-free`](#timestep-free): `routing.lp`, `resolve.lp`, `difcons.lp`, `acyclic.lp`, `boolean.lp`
-    - 📂 [`baselines`](#baselines): `baseline.lp`, 📂 `mapf` (`mapf.lp`, `mapf-dl.lp`, `mapf-subnodes.lp`)
-
-- 📁 [`archive`](#archive)
+```
+📂 encodings/
+├── 📂 aux/
+├── 📂 translations/
+├── 📂 extensions/
+├── 📂 output/
+├── 📝 constant.lp
+├── 📝 defaults.lp
+|
+├── 📂 approaches/
+│   ├── 📂 timesteps/
+|   |     ├── 📂 path/
+|   |     ├── 📂 drive/
+|   |     ├── 📂 schedule/
+│   ├── 📂 timestep-free/
+│   └── 📂 baselines/
+|         └── 📂 mapf/
+|
+└── 📂 archive/       
+```
 
 ## Conventions
-- **One task per file.** A run is put together from one approach plus any supporting files it needs. For `timesteps`, that means one file per step: path, then drive + collisions, or schedule.
-- **No `#show` in encodings.** The experiment or `setting` file decides what to display.
-- **Constants live in their own files.** `constant.lp` holds the horizon `h` for the `setting` files, and `defaults.lp` holds the default switches. Override either with `-c name=value`.
+The goal is to structure the repository in such a way that encodings are modular in nature.
+This means each file plays a specific role, for example:
 
-A typical run, as in `benchmarking/experiments/exp-dc.lp`:
+- defining the physics of the environment
+- translating the environment to a graph representation
+- finding paths
+- defining constants
+
+This makes it easier to experiment with slight modifications to existing approaches and to keep track of changes.
+The logic for the encodings sits within these files,
+and when users want to run an encoding, we recommend creating an `experiment` file (for benchmarking)
+or a `setting` file (for general runs)
+that uses `#include` statements to bring individual encoding files together,
+for example, `benchmarking/experiments/exp-dc.lp`:
 
 ```
 #include "encodings/approaches/timesteps/path/subnodes.lp".     % path for each train (includes aux + translation)
@@ -36,6 +46,12 @@ A typical run, as in `benchmarking/experiments/exp-dc.lp`:
 
 #show path/3.
 ```
+
+Additionally, `#show` statements should be reserved for `experiment` and `setting` files
+and not placed inside of encodings files.
+For `#const` statements, we recommend reserving them also for `experiment` and `setting` files
+or their own dedicated files, such as `encodings/constant.lp`.
+Note that constants can be overriden in command line calls with `-c name=value`.
 
 ## Information
 
@@ -96,7 +112,7 @@ Instead, it orders the trains on each shared cell and checks whether those order
 
 <a name="timestep-free"></a>
 ### `approaches/timestep-free`
-The encodings from the Routing and Scheduling paper, which use no time steps at all.
+The encodings from the [Routing and Scheduling paper](https://arxiv.org/pdf/2403.12153v1), which use no time steps at all.
 Combine `routing.lp` + `resolve.lp` with one of `difcons.lp`, `acyclic.lp` or `boolean.lp`.
 
 ---
@@ -123,15 +139,15 @@ Translates solutions into other formats, e.g. `drive/3` into Flatland `action/3`
 
 ---
 
+<a name="constants"></a>
+### `constant.lp` and `defaults.lp`
+- `constant.lp` sets the horizon `h` for the `setting-*.lp` files. Benchmark instances set `h` themselves.
+- `defaults.lp` sets the default value of each switch (`allow_repetitions`, `original_end`, `edge`) and is included by the encodings that use them.
+
+---
+
 <a name="archive"></a>
 ### `archive`
 Earlier approaches (`move2drive`, `move2path`, early pathfinding, work in progress) and files that have been replaced.
 They are kept for reference and no longer maintained; only their `#include` paths were updated.
 `hh/` contains the variants with a separate horizon `hh` used by the unpublished `exp-dl2/4/75` and `exp-dlhh*` experiments.
-
----
-
-<a name="constants"></a>
-### `constant.lp` and `defaults.lp`
-- `constant.lp` sets the horizon `h` for the `setting-*.lp` files. Benchmark instances set `h` themselves.
-- `defaults.lp` sets the default value of each switch (`allow_repetitions`, `original_end`, `edge`) and is included by the encodings that use them.
