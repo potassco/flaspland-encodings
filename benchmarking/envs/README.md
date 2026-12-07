@@ -28,6 +28,7 @@ python3 min-horizon.py ../exp-path2drive.lp --instances Test_01 --guess 60 --tim
 Contents of experiment `exp-path2drive.lp` for reference:
 
 ```
-#include "encodings/path2drive/pathfinding-subnodes.lp".
-#include "encodings/path2drive/show-path.lp".
+#include "encodings/approaches/timesteps/path/subnodes.lp".
+
+#show path/3.
 ```

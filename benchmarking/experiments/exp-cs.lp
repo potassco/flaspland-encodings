@@ -1,3 +1,3 @@
-#include "../../encodings/pathfinding/path2drive/pathfinding-subnodes.lp".
-#include "../../encodings/pathfinding/path2drive/drive-collisions-compact.lp".
-#include "../../encodings/pathfinding/path2drive/drive-map.lp".
+#include "../../encodings/approaches/timesteps/path/subnodes.lp".
+#include "../../encodings/approaches/timesteps/drive/collisions/compact.lp".
+#include "../../encodings/approaches/timesteps/drive/map.lp".
